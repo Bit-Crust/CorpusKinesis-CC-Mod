@@ -1,14 +1,14 @@
 function Create(self)
-	self.ReloadTimer = Timer()
-	self.ReloadDelay = 3000
+	self.reloadTimer = Timer();
+	self.reloadDelay = 3000;
 end
 
 function Update(self)
-	if self.ReloadTimer:IsPastSimMS(self.ReloadDelay) then
-		self:Reload()
+	if self.reloadTimer:IsPastSimMS(self.reloadDelay) then
+		self:Reload();
 	end
 
 	if self.FiredFrame then
-		self.ReloadTimer:Reset()
+		self.reloadTimer:Reset();
 	end
 end
