@@ -1,15 +1,15 @@
 function Create(self)
-	self.inaccuracy = 0 -- raise to reduce lag but decrease detection quality
-	self.InitialSharpness = self.Sharpness --store original sharpness value
-	self.TerrainModifier = 0.01 -- multiply the original sharpness by this for terrain penetration
-	self.ObjectModifier = 1 --multiply the original sharpness by this for object penetration
+	self.inaccuracy = 0;
+	self.initialSharpness = self.Sharpness;
+	self.terrainModifier = 0.01;
+	self.objectModifier = 1;
 end
 
 function Update(self)
-	local terrcheck = Vector(0, 0)
+	local terrCheck = Vector(0, 0);
 	if SceneMan:CastMORay(self.Pos, (self.Vel / 3), 0, 0, 0, true, self.inaccuracy) == 255 then
-		self.Sharpness = self.InitialSharpness * self.TerrainModifier
+		self.Sharpness = self.initialSharpness * self.terrainModifier;
 	else
-		self.Sharpness = self.InitialSharpness * self.ObjectModifier
+		self.Sharpness = self.initialSharpness * self.objectModifier;
 	end
 end
