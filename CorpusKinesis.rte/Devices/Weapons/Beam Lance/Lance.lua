@@ -34,7 +34,7 @@ function Update(self)
 			end
 
 			for i = 1, 4 do
-				Effect = CreateMOPixel(particle, "CorpusKinesis.rte")
+				local Effect = CreateMOPixel(particle, "CorpusKinesis.rte")
 				if Effect then
 					local y = 2 + RangeRand(-1, 1)
 					local off = Vector(18 * flip, y)
@@ -56,7 +56,7 @@ function Update(self)
 			end
 
 			for i = 1, 4 do
-				Effect = CreateMOPixel("Diarmuid Energy Particle LightP", "CorpusKinesis.rte")
+				local Effect = CreateMOPixel("Diarmuid Energy Particle LightP", "CorpusKinesis.rte")
 				if Effect then
 					local y = -2 + RangeRand(-0.5, 0.5)
 					local off = Vector(20 * flip, y)
@@ -113,7 +113,7 @@ function Update(self)
 			end
 
 			--also create AEmitter for the boost effect
-			Effect = CreateAEmitter("Diarmuid Boost Effect", "CorpusKinesis.rte")
+			local Effect = CreateAEmitter("Diarmuid Boost Effect", "CorpusKinesis.rte")
 			if Effect then
 				local turn = 0
 				if self.HFlipped then

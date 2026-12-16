@@ -143,6 +143,7 @@ function Update(self)
 						MovableMan:AddParticle(soundfx)
 					end
 
+					local posneg
 					if self.randblock > 0 then
 						posneg = 1
 					else

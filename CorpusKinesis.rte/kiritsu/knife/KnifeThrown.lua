@@ -102,7 +102,7 @@ function Update(self)
 							--print(velBonus);
 
 							for i = 1, velBonus do
-								part = CreateMOPixel("Kiritsugu Particle Knife 1", "CorpusKinesis.rte")
+								local part = CreateMOPixel("Kiritsugu Particle Knife 1", "CorpusKinesis.rte")
 								part.Pos = self.Pos - Vector(2, 0):RadRotate(self.RotAngle) * self.negNum
 
 								part.Vel = (mo.Pos - part.Pos):SetMagnitude(25)
@@ -123,7 +123,7 @@ function Update(self)
 							--self.Vel = Vector(0,0);
 							--self.AngularVel = 0;
 
-							actor = MovableMan:GetMOFromID(mo.RootID) -- some extra damage
+							local actor = MovableMan:GetMOFromID(mo.RootID) -- some extra damage
 							if IsActor(actor) then
 								local damage = 100 / (math.abs(actor.Mass) / 2 + 1) -- avoid zero division
 								ToActor(actor).Health = ToActor(actor).Health - damage
@@ -149,7 +149,7 @@ function Update(self)
 		end
 	else -- equipped
 		if self.equip == false then
-			sfx = CreateAEmitter("Kiritsugu Knife Draw", "CorpusKinesis.rte") -- schwing!
+			local sfx = CreateAEmitter("Kiritsugu Knife Draw", "CorpusKinesis.rte") -- schwing!
 			sfx.Pos = self.Pos
 			MovableMan:AddParticle(sfx)
 

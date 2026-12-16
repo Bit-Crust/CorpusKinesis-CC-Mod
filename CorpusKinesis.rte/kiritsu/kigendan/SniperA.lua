@@ -123,7 +123,7 @@ function Update(self)
 				self.Vel = Vector(0, 0)
 				user.Pos = self.Pos - self:RotateOffset(self.BipodStanceOffset)
 				user.Vel = Vector(0, 0)
-				altitude = user:GetAltitude(user.Height, 0)
+				local altitude = user:GetAltitude(user.Height, 0)
 				if altitude >= user.Height * 0.5 then
 					if self.PickedUp == false then
 						self.PresetName = self.OriginalName
