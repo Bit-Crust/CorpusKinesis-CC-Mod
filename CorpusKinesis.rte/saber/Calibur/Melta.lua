@@ -47,7 +47,7 @@ function Update(self)
 				self.fireTimer:Reset()
 
 				local effectPar = CreateMOPixel(
-					"Space Marine Melta Gun Effect Particle " .. math.ceil(math.random() * 4)
+					"Altria Melta Gun Effect Particle " .. math.ceil(math.random() * 4), "CorpusKinesis.rte"
 				)
 				effectPar.Pos = self.MuzzlePos
 				MovableMan:AddParticle(effectPar)

@@ -1,5 +1,5 @@
 function Create(self)
-	local nade = CreateAEmitter("CorpusKinesis.rte/Thuban Grenade " .. math.random(1, 4))
+	local nade = CreateAEmitter("Tokiomi Grenade " .. math.random(1, 4), "CorpusKinesis.rte")
 	nade.Pos = self.Pos
 	nade.Vel = self.Vel
 	nade.AngularVel = math.random(-5000, 5000) / 4213
