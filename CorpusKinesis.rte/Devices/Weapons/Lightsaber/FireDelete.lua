@@ -1,7 +1,7 @@
 function Create(self)
-	self.ToDelete = true
+	self.ToDelete = true;
 end
 
 function Update(self)
-	self.ToDelete = true
+	self.ToDelete = true;
 end
