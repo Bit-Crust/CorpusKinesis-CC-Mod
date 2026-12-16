@@ -69,7 +69,7 @@ function Update(self)
 				local tracevec = parent.Vel + Vector((35 + velBonus) * self.FlipFactor, 0):RadRotate(rotAngle - 0.3)
 				local moid = SceneMan:CastMORay(self.MuzzlePos, tracevec, self.ID, self.Team, 0, false, 3)
 
-				local part = CreateMOPixel("Altria Particle Sword 1")
+				local part = CreateMOPixel("Altria Particle Sword 1", "CorpusKinesis.rte")
 				part.Pos = self.MuzzlePos
 
 				part.Vel = parent.Vel + Vector((85 + velBonus) * self.FlipFactor, 0):RadRotate(rotAngle - 0.3)
@@ -84,7 +84,7 @@ function Update(self)
 
 				if moid ~= 255 and moid ~= 0 then
 					for i = 0, 2 do
-						local part = CreateMOPixel("Altria Particle Sword 1")
+						local part = CreateMOPixel("Altria Particle Sword 1", "CorpusKinesis.rte")
 						part.Pos = SceneMan:GetLastRayHitPos()
 						part.Vel = parent.Vel + Vector((85 + velBonus) * self.FlipFactor, 0):RadRotate(rotAngle - 0.3)
 						part.Mass = 0.07 * RangeRand(0.75, 1.25)
@@ -104,7 +104,7 @@ function Update(self)
 
 						self.zapman:GetController():SetState(Controller.WEAPON_FIRE, false)
 
-						local soundfx = CreateAEmitter("Altria Lightning Impact")
+						local soundfx = CreateAEmitter("Altria Lightning Impact", "CorpusKinesis.rte")
 						soundfx.Pos = SceneMan:GetLastRayHitPos()
 						MovableMan:AddParticle(soundfx)
 					end

@@ -8,13 +8,13 @@ function Update(self)
 			if not self.timer then
 				self.timer = Timer()
 				self.a = 0
-				self.armed = CreateMOPixel("Kiritsugu Grenade Armed Effect")
+				self.armed = CreateMOPixel("Kiritsugu Grenade Armed Effect", "CorpusKinesis.rte")
 			end
 
-			self.armed = CreateMOPixel("Kiritsugu Grenade Armed Effect")
+			self.armed = CreateMOPixel("Kiritsugu Grenade Armed Effect", "CorpusKinesis.rte")
 			self.armed.Pos = self.Pos
 
-			self.tick = CreateAEmitter("Kiritsugu Grenade Tick")
+			self.tick = CreateAEmitter("Kiritsugu Grenade Tick", "CorpusKinesis.rte")
 			self.tick.Pos = self.Pos
 
 			if self.timer:IsPastSimMS(800) and self.a == 0 then
@@ -53,7 +53,7 @@ function Update(self)
 				self.timer:Reset()
 				self.a = 7
 			elseif self.timer:IsPastSimMS(75) and self.a == 7 then
-				self.armed = CreateMOPixel("Kiritsugu Grenade Armed Effect 2")
+				self.armed = CreateMOPixel("Kiritsugu Grenade Armed Effect 2", "CorpusKinesis.rte")
 				MovableMan:AddParticle(self.armed)
 				MovableMan:AddParticle(self.tick)
 				self.timer:Reset()

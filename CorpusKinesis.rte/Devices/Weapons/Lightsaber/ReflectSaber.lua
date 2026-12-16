@@ -134,7 +134,7 @@ function Update(self)
 					angmod = self.anglemodifier
 
 					if angmod == 0 then
-						local soundfx = CreateAEmitter("Fate Blade Swing 2")
+						local soundfx = CreateAEmitter("Fate Blade Swing 2", "CorpusKinesis.rte")
 						soundfx.Pos = self.Pos
 						MovableMan:AddParticle(soundfx)
 					end
@@ -196,7 +196,7 @@ function Update(self)
 
 											self.BlockAngle = angle - self.randblock * 0.4
 
-											local soundfx = CreateAEmitter("Fate Blade Clash")
+											local soundfx = CreateAEmitter("Fate Blade Clash", "CorpusKinesis.rte")
 											soundfx.Pos = particle.Pos
 											soundfx.RotAngle = self.RotAngle + math.pi
 											MovableMan:AddParticle(soundfx)
@@ -224,7 +224,7 @@ function Update(self)
 											self.ReflectTimer:Reset()
 											self.BlockAngle = angle
 
-											local soundfx = CreateAEmitter("Fate Blade Clash")
+											local soundfx = CreateAEmitter("Fate Blade Clash", "CorpusKinesis.rte")
 											soundfx.Pos = particle.Pos
 											soundfx.RotAngle = self.RotAngle + math.pi
 											MovableMan:AddParticle(soundfx)
@@ -278,7 +278,7 @@ function Update(self)
 
 											local rand = math.random(-27, 27)
 
-											local soundfx = CreateAEmitter("Fate Blade Short Swing")
+											local soundfx = CreateAEmitter("Fate Blade Short Swing", "CorpusKinesis.rte")
 											soundfx.Pos = particle.Pos
 											MovableMan:AddParticle(soundfx)
 
@@ -311,7 +311,7 @@ function Update(self)
 
 										self.BlockAngle = angle - self.randblock * 0.4
 
-										local soundfx = CreateAEmitter("Fate Blade Deflect")
+										local soundfx = CreateAEmitter("Fate Blade Deflect", "CorpusKinesis.rte")
 										soundfx.Pos = particle.Pos
 										MovableMan:AddParticle(soundfx)
 
@@ -364,7 +364,7 @@ function Update(self)
 
 									local i = 0
 									while i < 2 do
-										local burn2 = CreateMOPixel("Fate Blade Killing B", "Empire.rte")
+										local burn2 = CreateMOPixel("Fate Blade Killing B", "CorpusKinesis.rte")
 										burn2.Vel = vect
 										burn2.Pos = SceneMan:GetLastRayHitPos()
 										burn2.Team = self.Team
@@ -379,7 +379,7 @@ function Update(self)
 									end
 								end
 
-								local part = CreateAEmitter("Fate Blade Ground Impact")
+								local part = CreateAEmitter("Fate Blade Ground Impact", "CorpusKinesis.rte")
 								part.Pos = SceneMan:GetLastRayHitPos()
 								MovableMan:AddParticle(part)
 
@@ -390,7 +390,7 @@ function Update(self)
 
 									self.BlockAngle = angle + (self.randblock * 0.4 * self.negatore)
 
-									local soundfx = CreateAEmitter("Fate Blade Impact")
+									local soundfx = CreateAEmitter("Fate Blade Impact", "CorpusKinesis.rte")
 									soundfx.Pos = SceneMan:GetLastRayHitPos()
 									MovableMan:AddParticle(soundfx)
 
@@ -406,7 +406,7 @@ function Update(self)
 									self.hitnum = self.hitnum + 1
 
 									if self.hitnum < 2 then
-										local burn2 = CreateMOPixel("Fate Blade Killing B", "Empire.rte")
+										local burn2 = CreateMOPixel("Fate Blade Killing B", "CorpusKinesis.rte")
 										burn2.Vel = vect
 										burn2.Pos = SceneMan:GetLastRayHitPos()
 										burn2.Team = self.Team
@@ -416,7 +416,7 @@ function Update(self)
 										i = i + 1
 									else
 										while i < 8 do
-											local burn2 = CreateMOPixel("Fate Blade Killing B", "Empire.rte")
+											local burn2 = CreateMOPixel("Fate Blade Killing B", "CorpusKinesis.rte")
 											burn2.Vel = vect
 											burn2.Pos = SceneMan:GetLastRayHitPos()
 											burn2.Team = self.Team
@@ -432,7 +432,7 @@ function Update(self)
 										self.hitnum = 0
 										self.ReflectTimer:Reset()
 
-										local soundfx = CreateAEmitter("Fate Blade Short Swing")
+										local soundfx = CreateAEmitter("Fate Blade Short Swing", "CorpusKinesis.rte")
 										soundfx.Pos = self.Pos
 										MovableMan:AddParticle(soundfx)
 
@@ -465,12 +465,12 @@ function Update(self)
 									end
 								end
 							else
-								local part = CreateAEmitter("Fate Blade Ground Impact")
+								local part = CreateAEmitter("Fate Blade Ground Impact", "CorpusKinesis.rte")
 
 								part.Pos = SceneMan:GetLastRayHitPos()
 								MovableMan:AddParticle(part)
 
-								local burn = CreateMOPixel("Fate Blade Killing B", "Empire.rte")
+								local burn = CreateMOPixel("Fate Blade Killing B", "CorpusKinesis.rte")
 								burn.Vel = vect
 								burn.Pos = SceneMan:GetLastRayHitPos()
 								burn.Team = self.Team
@@ -505,12 +505,12 @@ function Update(self)
 						)
 
 						if rayL > 0 then
-							local part = CreateAEmitter("Fate Blade Ground Impact")
+							local part = CreateAEmitter("Fate Blade Ground Impact", "CorpusKinesis.rte")
 
 							part.Pos = SceneMan:GetLastRayHitPos()
 							MovableMan:AddParticle(part)
 
-							local burn = CreateMOPixel("Fate Blade Killing C", "Empire.rte")
+							local burn = CreateMOPixel("Fate Blade Killing C", "CorpusKinesis.rte")
 							burn.Vel = vect
 							burn.Pos = SceneMan:GetLastRayHitPos()
 							burn.Team = self.Team

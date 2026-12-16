@@ -64,7 +64,7 @@ function Update(self)
 			then
 				self:EnableEmission(true)
 
-				self.controller = CreateACrab("Dantes Stick Remote Control", "Stick.rte")
+				self.controller = CreateACrab("Dantes Stick Remote Control", "CorpusKinesis.rte")
 				self.controller.Team = self.parent.Team
 				self.controller.Pos = self.Pos
 				self.controller.HFlipped = self.parent.HFlipped

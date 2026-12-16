@@ -60,16 +60,16 @@ function Create(self)
 	self.playChargeB = true
 	self.playChargeC = true
 
-	self.armorEffect = CreateMOPixel("Cu Chulainn Armor Ability Glow")
+	self.armorEffect = CreateMOPixel("Cu Chulainn Armor Ability Glow", "CorpusKinesis.rte")
 	MovableMan:AddParticle(self.armorEffect)
-	self.healEffect = CreateMOPixel("Cu Chulainn Heal Ability Glow")
+	self.healEffect = CreateMOPixel("Cu Chulainn Heal Ability Glow", "CorpusKinesis.rte")
 	MovableMan:AddParticle(self.healEffect)
 
-	self.jumpEffectSmall = CreateMOPixel("Cu Chulainn Jump Ability Glow")
+	self.jumpEffectSmall = CreateMOPixel("Cu Chulainn Jump Ability Glow", "CorpusKinesis.rte")
 	MovableMan:AddParticle(self.jumpEffectSmall)
-	self.jumpEffectMedium = CreateMOPixel("Cu Chulainn Jump Ability Glow")
+	self.jumpEffectMedium = CreateMOPixel("Cu Chulainn Jump Ability Glow", "CorpusKinesis.rte")
 	MovableMan:AddParticle(self.jumpEffectMedium)
-	self.jumpEffectBig = CreateMOPixel("Cu Chulainn Jump Ability Glow")
+	self.jumpEffectBig = CreateMOPixel("Cu Chulainn Jump Ability Glow", "CorpusKinesis.rte")
 	MovableMan:AddParticle(self.jumpEffectBig)
 
 	---------------- AI variables start ----------------	---------------- AI variables start ----------------
@@ -2314,12 +2314,12 @@ function Update(self)
 			self.pushRight = 10000 / self.Mass
 			if self.jumpFX then
 				for i = 1, 15 do
-					self.smoke = CreateMOSParticle("Small Smoke Ball 1")
+					self.smoke = CreateMOSParticle("Small Smoke Ball 1", "Base.rte")
 					self.smoke.Pos = self.Pos + Vector(math.random(-15, 15), math.random(-2, 3))
 					self.smoke.Vel = Vector(math.random(-15, 15), math.random(15, 20))
 					MovableMan:AddParticle(self.smoke)
 					if self.jumpTimer:IsPastSimMS(1000) then
-						self.bigSmoke = CreateMOSParticle("Smoke Ball 1")
+						self.bigSmoke = CreateMOSParticle("Smoke Ball 1", "Base.rte")
 						self.bigSmoke.Pos = self.Pos + Vector(math.random(-15, 15), math.random(-2, 3))
 						self.bigSmoke.Vel = Vector(math.random(-25, 25), math.random(15, 20))
 						self.bigSmoke.HitsMOs = false
@@ -2342,14 +2342,14 @@ function Update(self)
 			self.jump = false
 		end
 		if self.playChargeA then
-			self.jumpChargesoundA = CreateAEmitter("Cu Chulainn Jump Charge Sound")
+			self.jumpChargesoundA = CreateAEmitter("Cu Chulainn Jump Charge Sound", "CorpusKinesis.rte")
 			self.jumpChargesoundA.Pos = self.Pos
 			MovableMan:AddParticle(self.jumpChargesoundA)
 			self.playChargeA = false
 		end
 		if self.jumpTimer:IsPastSimMS(500) then
 			if self.playChargeB then
-				self.jumpChargesoundB = CreateAEmitter("Cu Chulainn Jump Charge Sound")
+				self.jumpChargesoundB = CreateAEmitter("Cu Chulainn Jump Charge Sound", "CorpusKinesis.rte")
 				self.jumpChargesoundB.Pos = self.Pos
 				MovableMan:AddParticle(self.jumpChargesoundB)
 				self.playChargeB = false
@@ -2357,7 +2357,7 @@ function Update(self)
 		end
 		if self.jumpTimer:IsPastSimMS(900) then
 			if self.playChargeC then
-				self.jumpChargesoundC = CreateAEmitter("Cu Chulainn Jump Charge Sound")
+				self.jumpChargesoundC = CreateAEmitter("Cu Chulainn Jump Charge Sound", "CorpusKinesis.rte")
 				self.jumpChargesoundC.Pos = self.Pos
 				MovableMan:AddParticle(self.jumpChargesoundC)
 				self.playChargeC = false
@@ -2451,16 +2451,16 @@ function Update(self)
 		if self.healz:IsPastSimMS(5000) then
 			if self.mode == 1 then
 				self.Health = self.Health + 10
-				self.healGibEffect = CreateAEmitter("Cu Chulainn Heal Spark Gibber")
+				self.healGibEffect = CreateAEmitter("Cu Chulainn Heal Spark Gibber", "CorpusKinesis.rte")
 				self.healGibEffect.Pos = self.Pos + Vector(math.random(-5, 5), math.random(-5, 5))
 				MovableMan:AddParticle(self.healGibEffect)
 				self.healGibEffect:GibThis()
-				self.healsound = CreateAEmitter("Cu Chulainn Heal Sound")
+				self.healsound = CreateAEmitter("Cu Chulainn Heal Sound", "CorpusKinesis.rte")
 				self.healsound.Pos = self.Pos
 				MovableMan:AddParticle(self.healsound)
 			else
 				for i = 1, math.random(2, 5) do
-					self.healSpark = CreateMOPixel("Cu Chulainn Wound Spark")
+					self.healSpark = CreateMOPixel("Cu Chulainn Wound Spark", "CorpusKinesis.rte")
 					self.healSpark.Pos = self.Pos + Vector(math.random(-5, 5), math.random(-5, 5))
 					self.healSpark.Vel = Vector(math.random(-15, 15), math.random(-15, 15))
 					MovableMan:AddParticle(self.healSpark)
@@ -2482,7 +2482,7 @@ function Update(self)
 				if self.int < self.shieldPower then
 					self.int = self.int + (self.power - self.int)
 					for i = 1, 1 do
-						self.shieldChargeSound = CreateAEmitter("Cu Chulainn Shield Charge Sound")
+						self.shieldChargeSound = CreateAEmitter("Cu Chulainn Shield Charge Sound", "CorpusKinesis.rte")
 						MovableMan:AddParticle(self.shieldChargeSound)
 						self.shieldChargeSound.Pos = self.Pos
 						self.shieldCharged = false
@@ -2509,13 +2509,13 @@ function Update(self)
 							self.particle = ToAEmitter(particle)
 						end
 						for i = 1, 1 do
-							self.shieldGlow = CreateMOPixel("Cu Chulainn Shield Hit Glow")
+							self.shieldGlow = CreateMOPixel("Cu Chulainn Shield Hit Glow", "CorpusKinesis.rte")
 							MovableMan:AddParticle(self.shieldGlow)
 							self.shieldGlow.Pos = self.particle.Pos
 							self.particle.ToDelete = true
 							self.int = self.int - 1
 							for i = 1, math.random(5, 8) do
-								self.shieldParticle = CreateMOPixel("Cu Chulainn Tiny Effect")
+								self.shieldParticle = CreateMOPixel("Cu Chulainn Tiny Effect", "CorpusKinesis.rte")
 								self.shieldParticle.Pos = self.particle.Pos
 								self.shieldParticle.Vel = Vector(math.random(-10, 10), math.random(-10, 10))
 								MovableMan:AddParticle(self.shieldParticle)
@@ -2595,14 +2595,14 @@ function Update(self)
 					self.shieldCharged = true
 				end
 				if self.shieldCharged then
-					self.shieldChargeSound = CreateAEmitter("Cu Chulainn Shield Charge Sound")
+					self.shieldChargeSound = CreateAEmitter("Cu Chulainn Shield Charge Sound", "CorpusKinesis.rte")
 					MovableMan:AddParticle(self.shieldChargeSound)
 					self.shieldChargeSound.Pos = self.Pos
 					self.shieldCharged = false
 				end
 			end
 			if self.shieldSound then
-				self.shieldBreakSound = CreateAEmitter("Cu Chulainn Shield Break Sound")
+				self.shieldBreakSound = CreateAEmitter("Cu Chulainn Shield Break Sound", "CorpusKinesis.rte")
 				MovableMan:AddParticle(self.shieldBreakSound)
 				self.shieldBreakSound.Pos = self.Pos
 				self.shieldSound = false

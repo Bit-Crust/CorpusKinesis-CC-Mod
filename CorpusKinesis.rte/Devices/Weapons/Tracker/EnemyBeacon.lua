@@ -15,10 +15,10 @@ function Create(self)
 				SceneMan:ShortestDistance(self.Pos, actor.Pos, self.mapwrapx).Magnitude < 1200
 				and SceneMan:ShortestDistance(self.Pos, actor.Pos, self.mapwrapx).Magnitude > 275
 			then
-				local farglow = CreateMOPixel("Fate Beacon Glow Far", "Heroes.rte")
+				local farglow = CreateMOPixel("Fate Beacon Glow Far", "CorpusKinesis.rte")
 				farglow.Pos = actor.Pos
 				MovableMan:AddParticle(farglow)
-				local farpoint = CreateMOPixel("Fate Beacon Pointer Far", "Heroes.rte")
+				local farpoint = CreateMOPixel("Fate Beacon Pointer Far", "CorpusKinesis.rte")
 				farpoint.Pos = self.Pos
 				farpoint.Vel = SceneMan:ShortestDistance(self.Pos, actor.Pos, self.mapwrapx):SetMagnitude(20)
 				MovableMan:AddParticle(farpoint)
@@ -33,10 +33,10 @@ function Create(self)
 	for actor in MovableMan.Actors do
 		if (actor.ClassName == "AHuman" or actor.ClassName == "ACrab") and (actor.Team ~= self.Team) then
 			if SceneMan:ShortestDistance(self.Pos, actor.Pos, self.mapwrapx).Magnitude < 275 then
-				local nearglow = CreateMOPixel("Fate Beacon Glow Near", "Heroes.rte")
+				local nearglow = CreateMOPixel("Fate Beacon Glow Near", "CorpusKinesis.rte")
 				nearglow.Pos = actor.Pos
 				MovableMan:AddParticle(nearglow)
-				local nearpoint = CreateMOPixel("Fate Beacon Pointer Near", "Potions.rte")
+				local nearpoint = CreateMOPixel("Fate Beacon Pointer Near", "CorpusKinesis.rte")
 				nearpoint.Pos = self.Pos
 				nearpoint.Vel = SceneMan:ShortestDistance(self.Pos, actor.Pos, self.mapwrapx):SetMagnitude(30)
 				MovableMan:AddParticle(nearpoint)

@@ -1,5 +1,5 @@
 function Create(self)
-	self.glow = CreateMOPixel("Mash Shielder Wall Glow", "Dummy.rte")
+	self.glow = CreateMOPixel("Mash Shielder Wall Glow", "CorpusKinesis.rte")
 	self.glow.Pos = self.Pos
 	self.glow.EffectRotAngle = self.RotAngle
 	MovableMan:AddParticle(self.glow)
