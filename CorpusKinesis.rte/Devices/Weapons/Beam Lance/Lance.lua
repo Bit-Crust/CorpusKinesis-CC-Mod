@@ -26,9 +26,9 @@ function Update(self)
 		if self.shootTimer:IsPastSimMS(10) then
 			local ang = 0
 			local flip = 1
-			local particle = "Knight Energy Particle Clockwise"
+			local particle = "Diarmuid Energy Particle Clockwise"
 			if self.HFlipped then
-				particle = "Knight Energy Particle CounterClockwise"
+				particle = "Diarmuid Energy Particle CounterClockwise"
 				ang = math.pi
 				flip = -1
 			end
@@ -56,7 +56,7 @@ function Update(self)
 			end
 
 			for i = 1, 4 do
-				Effect = CreateMOPixel("Knight Energy Particle LightP", "CorpusKinesis.rte")
+				Effect = CreateMOPixel("Diarmuid Energy Particle LightP", "CorpusKinesis.rte")
 				if Effect then
 					local y = -2 + RangeRand(-0.5, 0.5)
 					local off = Vector(20 * flip, y)
@@ -113,7 +113,7 @@ function Update(self)
 			end
 
 			--also create AEmitter for the boost effect
-			Effect = CreateAEmitter("Boost Effect", "CorpusKinesis.rte")
+			Effect = CreateAEmitter("Diarmuid Boost Effect", "CorpusKinesis.rte")
 			if Effect then
 				local turn = 0
 				if self.HFlipped then

@@ -9,7 +9,7 @@ function Create(self)
 			)
 			if self.pointed ~= nil then
 				if self.pointed.RootID == self.target.RootID then
-					if self.target:HasObject("Dash") == true and self.target.ClassName == "AHuman" then
+					if self.target:HasObject("Mana Burst") == true and self.target.ClassName == "AHuman" then
 						local speed = 35
 						local angle = math.atan(self.Vel.Y / self.Vel.X)
 						local yVel = math.sin(angle) * speed

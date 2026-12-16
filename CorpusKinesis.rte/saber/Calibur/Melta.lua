@@ -32,13 +32,13 @@ function Update(self)
 				self.beamSound.Pos = self.MuzzlePos
 				self.beamSound:EnableEmission(true)
 			else
-				self.beamSound = CreateAEmitter("Space Marine Melta Gun Sound Beam")
+				self.beamSound = CreateAEmitter("Altria Melta Gun Sound Beam")
 				self.beamSound.Pos = self.MuzzlePos
 				MovableMan:AddParticle(self.beamSound)
 			end
 
 			if self.fired == false then
-				local soundfx = CreateAEmitter("Space Marine Melta Gun Sound Burst")
+				local soundfx = CreateAEmitter("Altria Melta Gun Sound Burst")
 				soundfx.Pos = self.MuzzlePos
 				MovableMan:AddParticle(soundfx)
 			end
@@ -90,20 +90,20 @@ function Update(self)
 
 				if rayHit == true then
 					for i = 1, self.damageParNum do
-						local damagePar = CreateMOPixel("Particle Space Marine Melta Gun Damage")
+						local damagePar = CreateMOPixel("Altria Particle Melta Gun Damage")
 						damagePar.Pos = laserPointVectorB
 						damagePar.Vel = Vector(15, 0):RadRotate(math.random() * (math.pi * 2))
 						damagePar:SetWhichMOToNotHit(MovableMan:GetMOFromID(self.RootID), -1)
 						MovableMan:AddParticle(damagePar)
 					end
 					for i = 1, self.digParNum do
-						local digPar = CreateMOPixel("Melta Terrain Destroyer")
+						local digPar = CreateMOPixel("Altria Melta Terrain Destroyer")
 						digPar.Pos = laserPointVectorB
 						digPar.Vel = Vector(10, 0):RadRotate(math.random() * (math.pi * 2))
 						digPar:SetWhichMOToNotHit(MovableMan:GetMOFromID(self.RootID), -1)
 						MovableMan:AddParticle(digPar)
 					end
-					local effectPar = CreateMOPixel("Particle Space Marine Melta Gun Splash Effect")
+					local effectPar = CreateMOPixel("Altria Particle Melta Gun Splash Effect")
 					effectPar.Pos = laserPointVectorB
 					MovableMan:AddParticle(effectPar)
 				end

@@ -102,7 +102,7 @@ function Update(self)
 							--print(velBonus);
 
 							for i = 1, velBonus do
-								part = CreateMOPixel("Particle Knife 1")
+								part = CreateMOPixel("Kiritsugu Particle Knife 1")
 								part.Pos = self.Pos - Vector(2, 0):RadRotate(self.RotAngle) * self.negNum
 
 								part.Vel = (mo.Pos - part.Pos):SetMagnitude(25)
@@ -149,7 +149,7 @@ function Update(self)
 		end
 	else -- equipped
 		if self.equip == false then
-			sfx = CreateAEmitter("Knife Draw") -- schwing!
+			sfx = CreateAEmitter("Kiritsugu Knife Draw") -- schwing!
 			sfx.Pos = self.Pos
 			MovableMan:AddParticle(sfx)
 

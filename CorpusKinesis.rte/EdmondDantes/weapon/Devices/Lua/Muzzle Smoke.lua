@@ -14,7 +14,7 @@ function Update(self)
 		local smokeCount = math.random(self.muzzleSmokeCountMin, self.muzzleSmokeCountMax)
 
 		for i = 1, smokeCount do
-			local smoke = CreateMOSParticle("Leaf", "Stick.rte")
+			local smoke = CreateMOSParticle("Dantes Leaf", "Stick.rte")
 			smoke.Pos = self.MuzzlePos
 			smoke.AirResistance = smoke.AirResistance * RangeRand(0.5, 1.0)
 			smoke.Vel = Vector(i / smokeCount * self.muzzleSmokeVel * self.FlipFactor, 0):RadRotate(

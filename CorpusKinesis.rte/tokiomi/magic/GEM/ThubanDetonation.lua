@@ -35,7 +35,7 @@ function Update(self)
 		local n = 0
 
 		while n < 11 do
-			local m = CreateMOPixel("CorpusKinesis.rte/Merak Glow Particle 1")
+			local m = CreateMOPixel("Tokiomi Glow Particle 1")
 			m.Vel = Vector(math.random(15, 48), 0):RadRotate(math.random() * (math.pi * 2))
 			m.Pos = self.Pos
 			m.Team = self.Team
@@ -59,7 +59,7 @@ function Update(self)
 		local q = 0
 
 		while q < 14 do
-			local r = CreateMOPixel("CorpusKinesis.rte/Merak Glow Particle 1")
+			local r = CreateMOPixel("Tokiomi Glow Particle 1")
 			r.Vel = Vector(math.random(15, 48), 0):RadRotate(math.random() * (math.pi * 2))
 			r.Pos = self.Pos
 			r.Team = self.Team

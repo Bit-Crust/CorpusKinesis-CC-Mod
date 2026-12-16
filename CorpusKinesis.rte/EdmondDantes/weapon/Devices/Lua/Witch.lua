@@ -22,7 +22,7 @@ function Create(self)
 		local gun = MovableMan:GetMOFromID(i)
 		if
 			gun
-			and gun.PresetName == "Stick"
+			and gun.PresetName == "Dantes Stick"
 			and gun.ClassName == "HDFirearm"
 			and SceneMan:ShortestDistance(self.Pos, ToHDFirearm(gun).MuzzlePos, self.mapwrapx).Magnitude < curdist
 		then
@@ -39,7 +39,7 @@ function Create(self)
 end
 
 function Update(self)
-	if MovableMan:IsActor(self.parent) and self.parent:HasObject("Stick") then
+	if MovableMan:IsActor(self.parent) and self.parent:HasObject("Dantes Stick") then
 		if self.fueltimer:IsPastSimMS(100) then
 			self.fueltimer:Reset()
 			self.currentfuel = self.currentfuel - 1
@@ -64,7 +64,7 @@ function Update(self)
 			then
 				self:EnableEmission(true)
 
-				self.controller = CreateACrab("Stick Remote Control", "Stick.rte")
+				self.controller = CreateACrab("Dantes Stick Remote Control", "Stick.rte")
 				self.controller.Team = self.parent.Team
 				self.controller.Pos = self.Pos
 				self.controller.HFlipped = self.parent.HFlipped

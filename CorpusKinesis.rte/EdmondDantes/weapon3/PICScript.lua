@@ -20,7 +20,7 @@ end
 function Update(self)
 	if self:IsActivated() and self.Magazine ~= nil and self.Magazine.RoundCount > 0 then
 		if self.chargePlayed == 0 then
-			local csoundfx = CreateAEmitter("Ion Charge Sound") --------------------------------------- explosion
+			local csoundfx = CreateAEmitter("Dantes Ion Charge Sound") --------------------------------------- explosion
 			csoundfx.Pos = self.MuzzlePos
 			MovableMan:AddParticle(csoundfx)
 			self.chargePlayed = 1
@@ -47,11 +47,11 @@ function Update(self)
 				self.detectionskip
 			)
 
-			local explosion = CreateAEmitter("Ion Hit Emitter") --------------------------------------- explosion
+			local explosion = CreateAEmitter("Dantes Ion Hit Emitter") --------------------------------------- explosion
 			explosion.Pos = hitpos
 			MovableMan:AddParticle(explosion)
 
-			local soundfx = CreateAEmitter("Ion Fire Sound") --------------------------------------- fire sound effect
+			local soundfx = CreateAEmitter("Dantes Ion Fire Sound") --------------------------------------- fire sound effect
 			soundfx.Pos = self.MuzzlePos
 			MovableMan:AddParticle(soundfx)
 
@@ -66,7 +66,7 @@ function Update(self)
 					elseif checkpos.X < 0 then
 						checkpos = Vector(SceneMan.SceneWidth + checkpos.X, checkpos.Y)
 					end
-					local beameffect = CreateAEmitter("Ion Beam Emitter") --------------------------------------- beam effect
+					local beameffect = CreateAEmitter("Dantes Ion Beam Emitter") --------------------------------------- beam effect
 					beameffect.Pos = checkpos
 					MovableMan:AddParticle(beameffect)
 					checkpos = checkpos + movedir
@@ -77,7 +77,7 @@ function Update(self)
 				local movedir = Vector(self.effectskip * negativenum, 0):RadRotate(self.RotAngle)
 				local checkpos = Vector(self.MuzzlePos.X, self.MuzzlePos.Y)
 				for i = 1, effectamount do
-					local beameffect = CreateAEmitter("Ion Beam Emitter") --------------------------------------- beam effect
+					local beameffect = CreateAEmitter("Dantes Ion Beam Emitter") --------------------------------------- beam effect
 					beameffect.Pos = checkpos
 					MovableMan:AddParticle(beameffect)
 					checkpos = checkpos + movedir
@@ -89,7 +89,7 @@ function Update(self)
 					* (self.chargeparticlesmax - self.chargeparticlesmin)
 				+ self.chargeparticlesmin
 			for i = 1, numofchargefx do
-				local chargefx = CreateMOPixel("Ion Charge Spark") --------------------------------------- charge effect
+				local chargefx = CreateMOPixel("Dantes Ion Charge Spark") --------------------------------------- charge effect
 				chargefx.Pos = self.MuzzlePos
 					+ Vector(self.chargeparticledist, 0):RadRotate(math.random() * (math.pi * 2))
 				chargefx.Vel = SceneMan

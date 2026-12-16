@@ -67,7 +67,7 @@ function Update(self)
 		--[[
 		local frac = (5000 - self.chargeTimer.ElapsedSimTimeMS)/ 5000;
 
-		local point = CreateMOSParticle("Magic Soul Particle", "AAA.rte");
+		local point = CreateMOSParticle("Tokiomi Magic Soul Particle", "AAA.rte");
 		point.Pos = self.Pos + (self.loc - self.Pos) * frac;
 		point.Vel = Vector(0,0);
 		MovableMan:AddParticle(point);
@@ -77,12 +77,12 @@ function Update(self)
 		]]
 		local frac = self.chargeTimer.ElapsedSimTimeMS * 0.00025 --4000ms
 		if frac <= 1 and frac >= 0 then
-			local point = CreateMOSParticle("Magic Soul Particle", "AAA.rte")
+			local point = CreateMOSParticle("Tokiomi Magic Soul Particle", "AAA.rte")
 			point.Pos.X = ((self.ax * frac + self.bx) * frac + self.cx) * frac + self.loc.X
 			point.Pos.Y = ((self.ay * frac + self.by) * frac + self.cy) * frac + self.loc.Y
 			point.Vel = Vector(0, 0)
 			MovableMan:AddParticle(point)
-			local point = CreateMOSParticle("Magic Spirit Particle", "AAA.rte")
+			local point = CreateMOSParticle("Tokiomi Magic Spirit Particle", "AAA.rte")
 			point.Pos.X = ((self.aax * frac + self.abx) * frac + self.acx) * frac + self.loc.X
 			point.Pos.Y = ((self.aay * frac + self.aby) * frac + self.acy) * frac + self.loc.Y
 			point.Vel = Vector(0, 0)

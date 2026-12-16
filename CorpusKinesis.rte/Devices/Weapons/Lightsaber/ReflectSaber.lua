@@ -134,7 +134,7 @@ function Update(self)
 					angmod = self.anglemodifier
 
 					if angmod == 0 then
-						local soundfx = CreateAEmitter("Sith Lightsaber Swing")
+						local soundfx = CreateAEmitter("Fate Blade Swing 2")
 						soundfx.Pos = self.Pos
 						MovableMan:AddParticle(soundfx)
 					end
@@ -183,7 +183,7 @@ function Update(self)
 								if particle.HitsMOs == false then
 									if
 										pardist.Magnitude < 35
-										and particle.PresetName == "Lightsaber Killing B"
+										and particle.PresetName == "Fate Blade Killing B"
 										and particle.Team ~= self.Team
 									then
 										if self.ammoCounter > 1 then
@@ -196,7 +196,7 @@ function Update(self)
 
 											self.BlockAngle = angle - self.randblock * 0.4
 
-											local soundfx = CreateAEmitter("Lightsaber Clash")
+											local soundfx = CreateAEmitter("Fate Blade Clash")
 											soundfx.Pos = particle.Pos
 											soundfx.RotAngle = self.RotAngle + math.pi
 											MovableMan:AddParticle(soundfx)
@@ -215,7 +215,7 @@ function Update(self)
 									--GRAZE BLOCK
 									if
 										pardist.Magnitude < 35
-										and particle.PresetName == "Lightsaber Killing C"
+										and particle.PresetName == "Fate Blade Killing C"
 										and particle.Team ~= self.Team
 									then
 										if self.ammoCounter > 1 then
@@ -224,7 +224,7 @@ function Update(self)
 											self.ReflectTimer:Reset()
 											self.BlockAngle = angle
 
-											local soundfx = CreateAEmitter("Lightsaber Clash")
+											local soundfx = CreateAEmitter("Fate Blade Clash")
 											soundfx.Pos = particle.Pos
 											soundfx.RotAngle = self.RotAngle + math.pi
 											MovableMan:AddParticle(soundfx)
@@ -257,7 +257,7 @@ function Update(self)
 										particle.ClassName == "MOPixel"
 										and pardist.Magnitude < 33
 										and particle.Vel.Magnitude > 20
-										and particle.PresetName ~= "Lightsaber Killing B"
+										and particle.PresetName ~= "Fate Blade Killing B"
 										and particle.Team ~= self.Team
 									then
 										if self.ammoCounter > 1 then
@@ -278,7 +278,7 @@ function Update(self)
 
 											local rand = math.random(-27, 27)
 
-											local soundfx = CreateAEmitter("Sith Lightsaber Short Swing")
+											local soundfx = CreateAEmitter("Fate Blade Short Swing")
 											soundfx.Pos = particle.Pos
 											MovableMan:AddParticle(soundfx)
 
@@ -298,7 +298,7 @@ function Update(self)
 										particle.ClassName ~= "MOPixel"
 										and pardist.Magnitude < 30
 										and particle.Vel.Magnitude > 30
-										and particle.PresetName ~= "Lightsaber Killing B"
+										and particle.PresetName ~= "Fate Blade Killing B"
 										and particle.Mass < 50
 										and particle.Team ~= self.Team
 									then
@@ -311,7 +311,7 @@ function Update(self)
 
 										self.BlockAngle = angle - self.randblock * 0.4
 
-										local soundfx = CreateAEmitter("Lightsaber Deflect")
+										local soundfx = CreateAEmitter("Fate Blade Deflect")
 										soundfx.Pos = particle.Pos
 										MovableMan:AddParticle(soundfx)
 
@@ -364,7 +364,7 @@ function Update(self)
 
 									local i = 0
 									while i < 2 do
-										local burn2 = CreateMOPixel("Lightsaber Killing B", "Empire.rte")
+										local burn2 = CreateMOPixel("Fate Blade Killing B", "Empire.rte")
 										burn2.Vel = vect
 										burn2.Pos = SceneMan:GetLastRayHitPos()
 										burn2.Team = self.Team
@@ -379,7 +379,7 @@ function Update(self)
 									end
 								end
 
-								local part = CreateAEmitter("Lightsaber Ground Impact")
+								local part = CreateAEmitter("Fate Blade Ground Impact")
 								part.Pos = SceneMan:GetLastRayHitPos()
 								MovableMan:AddParticle(part)
 
@@ -390,7 +390,7 @@ function Update(self)
 
 									self.BlockAngle = angle + (self.randblock * 0.4 * self.negatore)
 
-									local soundfx = CreateAEmitter("Lightsaber Impact")
+									local soundfx = CreateAEmitter("Fate Blade Impact")
 									soundfx.Pos = SceneMan:GetLastRayHitPos()
 									MovableMan:AddParticle(soundfx)
 
@@ -406,7 +406,7 @@ function Update(self)
 									self.hitnum = self.hitnum + 1
 
 									if self.hitnum < 2 then
-										local burn2 = CreateMOPixel("Lightsaber Killing B", "Empire.rte")
+										local burn2 = CreateMOPixel("Fate Blade Killing B", "Empire.rte")
 										burn2.Vel = vect
 										burn2.Pos = SceneMan:GetLastRayHitPos()
 										burn2.Team = self.Team
@@ -416,7 +416,7 @@ function Update(self)
 										i = i + 1
 									else
 										while i < 8 do
-											local burn2 = CreateMOPixel("Lightsaber Killing B", "Empire.rte")
+											local burn2 = CreateMOPixel("Fate Blade Killing B", "Empire.rte")
 											burn2.Vel = vect
 											burn2.Pos = SceneMan:GetLastRayHitPos()
 											burn2.Team = self.Team
@@ -432,7 +432,7 @@ function Update(self)
 										self.hitnum = 0
 										self.ReflectTimer:Reset()
 
-										local soundfx = CreateAEmitter("Sith Lightsaber Short Swing")
+										local soundfx = CreateAEmitter("Fate Blade Short Swing")
 										soundfx.Pos = self.Pos
 										MovableMan:AddParticle(soundfx)
 
@@ -465,12 +465,12 @@ function Update(self)
 									end
 								end
 							else
-								local part = CreateAEmitter("Lightsaber Ground Impact")
+								local part = CreateAEmitter("Fate Blade Ground Impact")
 
 								part.Pos = SceneMan:GetLastRayHitPos()
 								MovableMan:AddParticle(part)
 
-								local burn = CreateMOPixel("Lightsaber Killing B", "Empire.rte")
+								local burn = CreateMOPixel("Fate Blade Killing B", "Empire.rte")
 								burn.Vel = vect
 								burn.Pos = SceneMan:GetLastRayHitPos()
 								burn.Team = self.Team
@@ -505,12 +505,12 @@ function Update(self)
 						)
 
 						if rayL > 0 then
-							local part = CreateAEmitter("Lightsaber Ground Impact")
+							local part = CreateAEmitter("Fate Blade Ground Impact")
 
 							part.Pos = SceneMan:GetLastRayHitPos()
 							MovableMan:AddParticle(part)
 
-							local burn = CreateMOPixel("Lightsaber Killing C", "Empire.rte")
+							local burn = CreateMOPixel("Fate Blade Killing C", "Empire.rte")
 							burn.Vel = vect
 							burn.Pos = SceneMan:GetLastRayHitPos()
 							burn.Team = self.Team

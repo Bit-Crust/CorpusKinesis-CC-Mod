@@ -13,11 +13,11 @@ function Create(self)
 		self.Vel = Vector(0, 0)
 		for i = 1, MovableMan:GetMOIDCount() - 1, 1 do
 			local gun = MovableMan:GetMOFromID(i)
-			if gun.PresetName == "IAC 7" then
+			if gun.PresetName == "Dantes Black Flame" then
 				if
 					math.abs(gun.Pos.X - self.Pos.X) < 50
 					and math.abs(gun.Pos.Y - self.Pos.Y) < 50
-					and gun.PresetName == "IAC 7"
+					and gun.PresetName == "Dantes Black Flame"
 				then
 					self.gun = gun
 					--self.owner = MovableMan:GetMOFromID(gun.RootID);
@@ -32,7 +32,7 @@ end
 function Destroy(self) end
 
 function Update(self)
-	if not self.owner:HasObject("IAC 7") then
+	if not self.owner:HasObject("Dantes Black Flame") then
 		self.owner.pbc = nil
 		self:GibThis()
 	end

@@ -9,7 +9,7 @@ function Create(self)
 			)
 			if self.pointed ~= nil then
 				if self.pointed.RootID == self.target.RootID then
-					if self.target:HasObject("mashattack") == true and self.target.ClassName == "AHuman" then
+					if self.target:HasObject("Mash Strike") == true and self.target.ClassName == "AHuman" then
 						local speed = 35
 						local angle = math.atan(self.Vel.Y / self.Vel.X)
 						local yVel = math.sin(angle) * speed

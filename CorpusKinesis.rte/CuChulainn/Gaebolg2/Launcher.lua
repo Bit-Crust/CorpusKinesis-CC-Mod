@@ -53,7 +53,7 @@ function Update(self)
 						self.startScan = true
 						self.scanTimer:Reset()
 
-						local sfx = CreateAEmitter("Redeemer Aim SFX Emitter")
+						local sfx = CreateAEmitter("Cu Chulainn Aim SFX Emitter")
 						sfx.Pos = self.Pos
 						MovableMan:AddParticle(sfx)
 					end
@@ -85,7 +85,7 @@ function Update(self)
 											self.target = self.maybeTarget
 											self.targetActor = actor
 
-											local sfx = CreateAEmitter("Redeemer Lock SFX Emitter")
+											local sfx = CreateAEmitter("Cu Chulainn Lock SFX Emitter")
 											sfx.Pos = self.Pos
 											MovableMan:AddParticle(sfx)
 										end
@@ -176,9 +176,9 @@ function Update(self)
 				local missile = ""
 
 				if self.Sharpness == 0 then
-					missile = CreateAEmitter("Redeemer HEAP Active")
+					missile = CreateAEmitter("Cu Chulainn HEAP Active")
 				else
-					missile = CreateAEmitter("Redeemer Frag Active")
+					missile = CreateAEmitter("Cu Chulainn Frag Active")
 				end
 
 				missile.Pos = self.MuzzlePos
@@ -191,11 +191,11 @@ function Update(self)
 				end
 				MovableMan:AddParticle(missile)
 
-				local sfx = CreateAEmitter("Redeemer Fire SFX Emitter")
+				local sfx = CreateAEmitter("Cu Chulainn Fire SFX Emitter")
 				sfx.Pos = self.Pos
 				MovableMan:AddParticle(sfx)
 
-				local backblast = CreateAEmitter("Missile Backblast")
+				local backblast = CreateAEmitter("Cu Chulainn Missile Backblast")
 				backblast.Pos = self.Pos + Vector(-16 * negativenum, 0):RadRotate(self.RotAngle) -- backblast offset
 				backblast.Vel = self.Vel + Vector(-5 * negativenum, 0):RadRotate(self.RotAngle) -- backblast velocity
 				MovableMan:AddParticle(backblast)

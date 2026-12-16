@@ -1,6 +1,6 @@
 function Create(self)
 	self.i = 1
-	if self.PresetName == "Knight Energy Particle CounterClockwise" then
+	if self.PresetName == "Diarmuid Energy Particle CounterClockwise" then
 		self.i = -1
 	end
 

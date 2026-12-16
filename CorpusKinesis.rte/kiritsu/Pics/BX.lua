@@ -9,7 +9,7 @@ function Create(self)
 	self.rechargeTimer = Timer()
 	self.dodgeTimer = Timer()
 	self.dodgebar = 0
-	self.dodgesound = CreateSoundContainer("CorpusKinesis.rte/Nearmiss")
+	self.dodgesound = CreateSoundContainer("Kiritsugu Nearmiss")
 end
 
 function Update(self)
@@ -43,9 +43,9 @@ function Update(self)
 		end
 
 		--REARM DETONATOR
-		if not self:HasObject("Thermal Detonator") then
+		if not self:HasObject("Kiritsugu Grenade") then
 			if self.RearmTimer:IsPastSimMS(9350) then
-				local hook = CreateTDExplosive("Thermal Detonator")
+				local hook = CreateTDExplosive("Kiritsugu Grenade")
 				self:AddInventoryItem(hook)
 				self.RearmTimer:Reset()
 			end
