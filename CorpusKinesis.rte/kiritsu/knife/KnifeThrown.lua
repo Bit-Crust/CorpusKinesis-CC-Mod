@@ -1,76 +1,72 @@
 function Create(self)
-	self.origMass = self.Mass -- same as the bottle
-	self.lastVel = 0
+	self.origMass = self.Mass;
+	self.lastVel = 0;
 
-	self.resetTimer = Timer()
-	self.thrown = false
+	self.resetTimer = Timer();
+	self.thrown = false;
 
-	self.stuck = false
-	self.target = nil -- target MO
-	self.sAngle = self.rotAngle
-	self.tsAngle = 0 -- target sticking angle
+	self.stuck = false;
+	self.target = nil;
+	self.sAngle = self.rotAngle;
+	self.tsAngle = 0;
 
-	self.sPos = Vector(0, 0)
-	self.sPosX = 0
-	self.sPosY = 0
+	self.sPos = Vector(0, 0);
+	self.sPosX = 0;
+	self.sPosY = 0;
 
-	self.equip = false
+	self.equip = false;
 
-	self.negNum = 1
+	self.negNum = 1;
 	if self.HFlipped == true then
-		self.negNum = -1
+		self.negNum = -1;
 	else
-		self.negNum = 1
+		self.negNum = 1;
 	end
 
-	self.spinNum = math.random(11, 13) * 0.1 -- spin speed is slightly random so that all throws from pos x wont be consistent
+	self.spinNum = math.random(11, 13) * 0.1;
 end
 
 function Update(self)
-	if self.ToDelete == true then -- failsafe
-		self.stuck = false
-		self.target = nil
+	if self.ToDelete == true then
+		self.stuck = false;
+		self.target = nil;
 	end
 
 	if self.HFlipped == true then
-		self.negNum = -1
+		self.negNum = -1;
 	else
-		self.negNum = 1
+		self.negNum = 1;
 	end
 
 	if self.ID == self.RootID then
-		self.equip = false
+		self.equip = false;
 
-		if self:IsActivated() then -- thrown
+		if self:IsActivated() then
 			if self.stuck == true and self.target and self.target.ID ~= 255 then
-				self.PinStrength = 1000
-				self.AngularVel = 0
-				self.Vel = Vector(0, 0)
-				--self.GetsHitByMOs = false;
-
-				--self.HFlipped = self.target.HFlipped;
+				self.PinStrength = 1000;
+				self.AngularVel = 0;
+				self.Vel = Vector(0, 0);
 
 				self.Pos = self.target.Pos
-					- Vector(self.sPosX, self.sPosY):RadRotate(self.target.RotAngle - self.tsAngle)
-				self.rotAngle = self.sAngle + (self.target.RotAngle - self.tsAngle)
+					- Vector(self.sPosX, self.sPosY):RadRotate(self.target.RotAngle - self.tsAngle);
+				self.rotAngle = self.sAngle + (self.target.RotAngle - self.tsAngle);
 
-				self.resetTimer:Reset()
+				self.resetTimer:Reset();
 			else
-				self.PinStrength = 0
-				--self.GetsHitByMOs = true;
+				self.PinStrength = 0;
 
-				self.stuck = false
-				self.target = nil
+				self.stuck = false;
+				self.target = nil;
 
-				if self.Vel.Magnitude > 5 then -- gotta be flying
-					self.resetTimer:Reset()
+				if self.Vel.Magnitude > 5 then
+					self.resetTimer:Reset();
 
-					self.AngularVel = -self.Vel.Magnitude * self.spinNum * self.negNum -- spinny
+					self.AngularVel = -self.Vel.Magnitude * self.spinNum * self.negNum;
 
-					self.Mass = self.origMass + math.sqrt(self.lastVel)
-					local velNum = math.sqrt(self.Vel.Magnitude + 1)
+					self.Mass = self.origMass + math.sqrt(self.lastVel);
+					local velNum = math.sqrt(self.Vel.Magnitude + 1);
 
-					local mocheck = SceneMan:CastMORay(
+					local moCheck = SceneMan:CastMORay(
 						self.Pos,
 						Vector(math.floor(self.Radius + velNum) * self.negNum, 0):RadRotate(self.RotAngle),
 						self.ID,
@@ -78,97 +74,81 @@ function Update(self)
 						0,
 						true,
 						0
-					)
-					if mocheck ~= 255 then
-						local mo = MovableMan:GetMOFromID(MovableMan:GetMOFromID(mocheck).ID)
+					);
+					if moCheck ~= 255 then
+						local mo = MovableMan:GetMOFromID(MovableMan:GetMOFromID(moCheck).ID);
 						if mo and mo.Team ~= self.Team and mo.PresetName ~= self.PresetName then
-							--SceneMan:ShortestDistance(checkPos,self.Pos,SceneMan.SceneWrapsX):SetMagnitude(3)
+							self.target = ToMOSRotating(mo);
+							self.stuck = true;
 
-							self.target = ToMOSRotating(mo)
-							self.stuck = true
+							self.sAngle = self.RotAngle;
+							self.tsAngle = mo.RotAngle;
 
-							--self.GetsHitByMOs = false
-							-- s for stuck
-							self.sAngle = self.RotAngle -- own angle when sticking
-							self.tsAngle = mo.RotAngle -- target angle when sticking
+							self.sPosX = (mo.Pos.X - self.Pos.X) * 0.7;
+							self.sPosY = (mo.Pos.Y - self.Pos.Y) * 0.7;
 
-							self.sPosX = (mo.Pos.X - self.Pos.X) * 0.7 -- for closing the distance a bit
-							self.sPosY = (mo.Pos.Y - self.Pos.Y) * 0.7
-
-							self.Pos = mo.Pos - Vector(self.sPosX, self.sPosY)
-							--self.rotAngle = self.sAngle+(self.target.RotAngle-self.tsAngle);
-							-- damage
-							local velBonus = math.floor(math.sqrt(self.Vel.Magnitude) * 0.6)
-							--print(velBonus);
+							self.Pos = mo.Pos - Vector(self.sPosX, self.sPosY);
+							local velBonus = math.floor(math.sqrt(self.Vel.Magnitude) * 0.6);
 
 							for i = 1, velBonus do
-								local part = CreateMOPixel("Kiritsugu Particle Knife 1", "CorpusKinesis.rte")
-								part.Pos = self.Pos - Vector(2, 0):RadRotate(self.RotAngle) * self.negNum
+								local part = CreateMOPixel("Kiritsugu Particle Knife 1", "CorpusKinesis.rte");
+								part.Pos = self.Pos - Vector(2, 0):RadRotate(self.RotAngle) * self.negNum;
 
 								part.Vel = (mo.Pos - part.Pos):SetMagnitude(25)
-									+ Vector(25 + velBonus, 0):RadRotate(self.RotAngle):SetMagnitude(30) * self.negNum
+									+ Vector(25 + velBonus, 0):RadRotate(self.RotAngle):SetMagnitude(30) * self.negNum;
 
-								part.Sharpness = part.Sharpness + i -- random chance to penetrate armor
-								part.Team = self.Team
-								part.IgnoresTeamHits = true
+								part.Sharpness = part.Sharpness + i;
+								part.Team = self.Team;
+								part.IgnoresTeamHits = true;
 
-								MovableMan:AddParticle(part)
+								MovableMan:AddParticle(part);
 							end
 
-							--local sfx = CreateAEmitter("Knife Hit");
-							--sfx.Pos = self.Pos;
-							--MovableMan:AddParticle(sfx);
-
-							--self.PinStrength = 1000;
-							--self.Vel = Vector(0,0);
-							--self.AngularVel = 0;
-
-							local actor = MovableMan:GetMOFromID(mo.RootID) -- some extra damage
+							local actor = MovableMan:GetMOFromID(mo.RootID);
 							if IsActor(actor) then
-								local damage = 100 / (math.abs(actor.Mass) / 2 + 1) -- avoid zero division
-								ToActor(actor).Health = ToActor(actor).Health - damage
-								--print(damage);
-								actor.Vel = actor.Vel + self.Vel / (math.abs(actor.Mass) / 10 + 1)
+								local damage = 100 / (math.abs(actor.Mass) / 2 + 1);
+								ToActor(actor).Health = ToActor(actor).Health - damage;
+								actor.Vel = actor.Vel + self.Vel / (math.abs(actor.Mass) / 10 + 1);
 							end
 
-							mo.Vel = mo.Vel + self.Vel / (math.abs(actor.Mass) / 10 + 1)
+							mo.Vel = mo.Vel + self.Vel / (math.abs(actor.Mass) / 10 + 1);
 
-							self.Mass = self.origMass
+							self.Mass = self.origMass;
 						end
 					end
 				else
-					if self.resetTimer:IsPastSimMS(1000) then -- return to pickup form after 1 second
-						self:Deactivate()
-						self.target = nil
-						self.Team = -2
+					if self.resetTimer:IsPastSimMS(1000) then
+						self:Deactivate();
+						self.target = nil;
+						self.Team = -2;
 					end
 				end
 			end
 		else
-			self.resetTimer:Reset()
+			self.resetTimer:Reset();
 		end
-	else -- equipped
+	else
 		if self.equip == false then
-			local sfx = CreateAEmitter("Kiritsugu Knife Draw", "CorpusKinesis.rte") -- schwing!
-			sfx.Pos = self.Pos
-			MovableMan:AddParticle(sfx)
+			local sfx = CreateAEmitter("Kiritsugu Knife Draw", "CorpusKinesis.rte");
+			sfx.Pos = self.Pos;
+			MovableMan:AddParticle(sfx);
 
-			self.equip = true
+			self.equip = true;
 		end
 
-		self.stuck = false
-		self.target = nil
+		self.stuck = false;
+		self.target = nil;
 
-		self.RotAngle = self.RotAngle + 1 * self.negNum
+		self.RotAngle = self.RotAngle + 1 * self.negNum;
 
-		self.thrown = false
-		self.Mass = self.origMass
+		self.thrown = false;
+		self.Mass = self.origMass;
 	end
 
-	self.lastVel = self.Vel.Magnitude
+	self.lastVel = self.Vel.Magnitude;
 end
 
 function Destroy(self)
-	self.stuck = false
-	self.target = nil
+	self.stuck = false;
+	self.target = nil;
 end
