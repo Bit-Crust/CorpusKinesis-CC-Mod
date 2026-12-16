@@ -4,14 +4,14 @@ Commits "Remove files nothing loads" and "Remove files the dropped presets used"
 
 - **(a) Copied-mod or duplicate debris:** 1403 files. Content of other mods, or second copies.
 - **(b) Character work, restored:** 10 files. Put back in place, still not wired up.
-- **(c) Unclear, for your call:** 287 files. Copied, but could be meant as a character ability. Still removed; restore with `git checkout e1231bf^ -- <path>`.
+- **(c) Unclear, restored unwired:** 287 files. Copied, but could be meant as a character ability. Put back in place; nothing includes or runs them yet.
 
 ## (b) Character work, restored
 
 - Edmond's own voice lines (kuhahaha, hougu); nothing wired them up. 4 files in: `EdmondDantes/sound`.
 - Excalibur's own auto-reload script and reload sounds; nothing wired them up. 6 files in: `saber/Excalibur`.
 
-## (c) Unclear, for your call
+## (c) Unclear, restored unwired
 
 - Redpill.rte bullet-time kit (Focus, Slow, BulletWave scripts, meter, near-miss sounds); copied, but could be meant as Kirei's dodge. 61 files in: `kirei`, `kirei/Avatar`, `kirei/Avatar/Meter`, `kirei/Scripts`, `kirei/Sounds/Dodge`, `kirei/Sounds/NearMiss`, `kirei/Sounds/TransferOut`.
 - Unused body, head and jetpack sprites for Iskandar's giant actor. 7 files in: `Iskandar/Giant Clone`.
@@ -48,7 +48,7 @@ Commits "Remove files nothing loads" and "Remove files the dropped presets used"
 
 "Remove presets nothing uses" dropped 271 effect presets that no INI or script referenced, and the rename commit dropped 71 definitions that a later definition of the same name overrode, or that duplicated another exactly. Nearly all are gibs, wounds, muzzle flashes and particles copied along with their source mods.
 
-Two sets (41 presets) look like abilities rather than filler, so they are class (c):
+Two sets (41 presets) look like abilities rather than filler, so they are class (c). They are restored, unwired, in `kirei/BulletTime.ini` and `tokiomi/magic/base/SpellGlows.ini`, which no IncludeFile reads:
 
 - **Kirei's bullet-time:** Kotomine Bullet Dodge, Kotomine Focus Energy Icon, Kotomine Meter, Kotomine Slow Time Particle, Kotomine Normal Time Particle, Kotomine Bullet Dodge Path. These go with the Redpill bullet-time scripts above.
 - **Tokiomi's spell visuals:** Tokiomi Magic Aim Particle, Tokiomi Magic Aim Done Particle, Tokiomi Yellow Glow, Tokiomi Red Glow, Tokiomi Hand Green Glow, Tokiomi Hand Red Glow, Tokiomi Hand Blue Glow, Tokiomi Tiny Red Glow Gravity, Tokiomi Tiny Blue Glow Gravity, Tokiomi Tiny Green Glow Gravity, Tokiomi Tiny Purple Glow Gravity, Tokiomi Magic Rune0 Particle, Tokiomi Magic Rune1 Particle, Tokiomi Magic Rune2 Particle, Tokiomi Magic Rune3 Particle, Tokiomi Magic Rune4 Particle, Tokiomi Magic Rune5 Particle, Tokiomi Magic Rune6 Particle, Tokiomi Magic Rune7 Particle, Tokiomi Magic Rune8 Particle, Tokiomi Magic Rune9 Particle, Tokiomi Barrier Glow, Tokiomi Lev Glow, Tokiomi White Glow Emitter, Tokiomi Yellow Glow Emitter, Tokiomi Green Glow Emitter, Tokiomi Red Glow Emitter, Tokiomi Blue Glow Emitter, Tokiomi Purple Glow Emitter, Tokiomi Tiny Red Glow, Tokiomi Tiny Yellow Glow, Tokiomi Tiny Green Glow, Tokiomi Tiny Purple Glow, Tokiomi Hand White Glow, Tokiomi Tiny White Glow Gravity. These go with the spell framework glows above.
