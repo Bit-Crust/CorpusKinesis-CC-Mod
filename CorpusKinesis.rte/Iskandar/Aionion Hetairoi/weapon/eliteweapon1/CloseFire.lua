@@ -1,7 +1,7 @@
 function Create(self)
-	self.closefire = CreateAEmitter("Close Fire", "RTE.Ancients")
-	self.closefire.Pos = self.Pos
-	self.closefire.Team = self.Team
-	self.closefire.Vel = self.Vel
-	MovableMan:AddParticle(self.closefire)
+	self.closeFire = CreateAEmitter("Close Fire", "RTE.Ancients");
+	self.closeFire.Pos = self.Pos;
+	self.closeFire.Team = self.Team;
+	self.closeFire.Vel = self.Vel;
+	MovableMan:AddParticle(self.closeFire);
 end
