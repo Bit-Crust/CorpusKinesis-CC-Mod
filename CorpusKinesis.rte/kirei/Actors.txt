@@ -1,0 +1,10 @@
+IncludeFile = CorpusKinesis.rte/kirei/Materials.ini
+IncludeFile = CorpusKinesis.rte/kirei/Sounds.ini
+IncludeFile = CorpusKinesis.rte/kirei/Gibs.ini
+IncludeFile = CorpusKinesis.rte/kirei/Wounds.ini
+IncludeFile = CorpusKinesis.rte/kirei/Effects.ini
+
+
+IncludeFile = CorpusKinesis.rte/kirei/Avata/Redpill.ini
+
+
