@@ -44,6 +44,10 @@ Commits "Remove files nothing loads" and "Remove files the dropped presets used"
 - The source guns' gib sprites, a Barrett M95 sprite and a duplicate knife icon. 19 files in: `kiritsu/kigendan`, `kiritsu/knife`, `kiritsu/uzi/Gibs`.
 - Spare glow and riot shield sprites at the module root. 3 files in: `.`.
 
+## Cape scripts
+
+`Scripts/CapeHumanAI.lua` and `kirei/DODGE/KotomineCapeHumanAI.lua` are gone, on request. Only Kotomine's version drew its cape; no sprites or presets went with them. Cu Chulainn, Edmond Dantes, Diarmuid Ua Duibhne, Altria Pendragon, Mash Kyrielight and Kirei Kotomine now run `Base.rte/AI/HumanAI.lua` as their one AI. The scripts' other traits (no knockback, upright recovery, ground grip, double-tap dash, health regen) moved unchanged to `Scripts/HeroMovement.lua`, attached to the same six; drop that line from an actor to remove them.
+
 ## Dropped presets
 
 "Remove presets nothing uses" dropped 271 effect presets that no INI or script referenced, and the rename commit dropped 71 definitions that a later definition of the same name overrode, or that duplicated another exactly. Nearly all are gibs, wounds, muzzle flashes and particles copied along with their source mods.
